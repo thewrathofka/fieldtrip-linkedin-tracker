@@ -9,7 +9,7 @@ A **read-and-track** tool. People send connection requests and messages themselv
 
 ## Hard rules (never break)
 
-1. **Never send anything on LinkedIn.** No connection requests, no messages. The bundled hook blocks every LinkedIn MCP tool except the reads below; never look for a way around it.
+1. **Never send anything on LinkedIn.** No connection requests, no messages: this skill only uses the read tools below. (Other skills, like inbound prospecting and meeting-prep, may send through the same LinkedIn MCP; that is fine.)
 2. **Only open conversations with people on the lead lists.** `get_inbox` gives the overview; open (`get_conversation`) only threads whose participant matches someone in the Webinar Leads database. Never open, summarise, or store any other conversation. Call `get_person_profile` only on people who are on a lead list.
 3. **Only write to the tracking page and its two databases** (IDs below).
 4. **Never guess** a person's identity, LinkedIn URL, campaign, or user. Ask, or skip and flag.
@@ -20,8 +20,8 @@ A **read-and-track** tool. People send connection requests and messages themselv
 
 ## LinkedIn MCP tools
 
-- **Allowed (read only):** `get_inbox`, `get_conversation`, `search_conversations`, `get_person_profile`, `get_my_profile`, `get_session_status`, `close_session`.
-- **Everything else is blocked** by `hooks/linkedin_guard.py`, including `send_message` and `connect_with_person`.
+- **Used by this skill (read only):** `get_inbox`, `get_conversation`, `search_conversations`, `get_person_profile`, `get_my_profile`, `get_session_status`, `close_session`.
+- This skill never calls `send_message`, `connect_with_person` or any other write tool. There is no hook blocking them, so other skills (e.g. meeting-prep) can use them.
 
 ## Fixed location (Notion, inBeat workspace)
 

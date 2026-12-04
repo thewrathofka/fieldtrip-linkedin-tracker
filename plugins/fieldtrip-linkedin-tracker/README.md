@@ -25,8 +25,7 @@ A run reads the page, adds anyone new from the lead lists to the database, then 
 
 ## Safety
 
-- **Read-only on LinkedIn, enforced by code.** `hooks/linkedin_guard.py` runs before every LinkedIn MCP call and refuses anything that isn't one of: `get_inbox`, `get_conversation`, `search_conversations`, `get_person_profile`, `get_my_profile`, `get_session_status`, `close_session`. `send_message`, `connect_with_person`, searches and everything else are blocked.
-- The guard matches any MCP tool with "linkedin" in its name, so while this plugin is installed it also keeps other LinkedIn MCP servers read-only.
+- **The tracker run only reads LinkedIn.** It reads your inbox and profiles; it doesn't send anything itself. There is no write guard any more, so other skills (for example meeting-prep) can send connection requests and messages through the LinkedIn MCP.
 - Conversations with people who aren't on a lead list are never opened or copied. Full message text only goes on the lead's own page, never into comments, the Run log, or chat.
 - ColdIQ lookups cost credits, so it always asks first.
 - On any LinkedIn CAPTCHA, checkpoint or login problem, it stops and hands off.

@@ -10,7 +10,7 @@ Each run:
 4. Reads **your** LinkedIn inbox, read-only, and opens only conversations with people on those lead lists.
 5. Marks who connected and who replied, copies the full conversation onto each connected lead's page (refreshed every run), @mentions you on new replies, and writes a Run log row.
 
-It never sends anything on LinkedIn. People send connection requests and messages themselves (or through HeyReach).
+The tracker run never sends anything on LinkedIn. People send connection requests and messages themselves (or through HeyReach). There is no write guard, so other skills can send through the same LinkedIn MCP.
 
 ## Install (each person, once)
 
@@ -38,9 +38,7 @@ fieldtrip-linkedin-tracker/                         ← marketplace repo
 └── plugins/
     └── fieldtrip-linkedin-tracker/                 ← the plugin
         ├── .claude-plugin/plugin.json
-        ├── .mcp.json                               ← LinkedIn MCP (reads only)
-        ├── hooks/hooks.json                        ← registers the read-only guard
-        ├── hooks/linkedin_guard.py                 ← blocks every non-read LinkedIn tool
+        ├── .mcp.json                               ← LinkedIn MCP
         ├── commands/fieldtrip-linkedin-tracker.md
         ├── README.md
         └── skills/fieldtrip-linkedin-tracker/SKILL.md
