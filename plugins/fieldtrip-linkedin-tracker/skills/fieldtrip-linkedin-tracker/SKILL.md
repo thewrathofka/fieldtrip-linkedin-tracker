@@ -60,6 +60,8 @@ A lead-list block can hold several CSVs. Campaigns that aren't tied to a webinar
 | Connection request sent? / Date connection request sent | Checkbox / Date | **Not filled by this plugin** — filled in v2 via another connector (e.g. HeyReach). Never write to these. |
 | URL LinkedIn | URL | From the HeyReach CSV `Profile URL` |
 | Email | Email | From the CSVs |
+| Phone | Phone | Direct or mobile number from ColdIQ, for cold calls. Only for leads scoring 3+, and only after the user says yes (see "Phone numbers for cold calls"). Never filled for score 2 or below. |
+| Lead Score | Number | 0–5, from "Lead scoring" below: company fit + buyer persona. Set when the person is added; rescore if their title or company changes. |
 
 ### Run log — properties
 
@@ -181,6 +183,56 @@ Add a Run log row: `Run` = `{User} · {date time}`, `Run date` = now (with time)
 ### Step 7 — Report in chat
 Last run date, leads added, threads checked vs matched, new connections and replies (names and companies only, with the @mentions posted), how many lead pages had their conversation copied or refreshed, Status changes (name, pipeline tag added, and the agreed call time for Call booked), and anything flagged. Never paste message text.
 
+## Lead scoring (Lead Score 0–5)
+
+Score every lead on two things: **is the company a client we can sell to**, and **is this person someone who buys or influences marketing services**. Look up the company's website or LinkedIn when the name alone doesn't tell you what it is. Never score a company down just because it isn't a consumer brand.
+
+### Who our clients are (checked against won and qualified Pipedrive deals and our websites, Dec 2026)
+
+Fieldtrip (inBeat, 9AM, Creative Milkshake, Bluethings) sells creator and influencer marketing, UGC, performance creative, paid media and measurement. Clients span **all of these industries**, B2C and B2B alike:
+
+- Consumer brands and CPG, DTC and e-commerce (Nestlé, SharkNinja, Who Gives A Crap, Dr. Squatch, tonies, Sol de Janeiro, PUMA)
+- B2B SaaS and tech (Miro, Descript, Xero, Canva, Superside, Hostinger, Booksy, OpenAI)
+- Fintech, banking, insurance and crypto (ClearScore, Acorns, Zepz, Binance.US, iTrustCapital, Lemonade, Austin Capital Bank, National Debt Relief)
+- Healthcare, health tech and pharma, including B2B healthcare (Relias/Nurse.com, Care Access, Grow Therapy, Aeroflow Health, Bonafide, Found Health, Withings, Oura, Nutramax)
+- Legal services (LegalShield; Thomas J. Henry Law reached qualified)
+- Market research and consumer panels (NielsenIQ, GfK, National Consumer Panel)
+- Mobile apps, gaming and betting (Bumble, PrizePicks, Trivia Crack, Busuu, Simply, Polarsteps)
+- Travel and hospitality brands (Airbnb, Skyscanner, Rail Europe), multi-location franchises and chains (1-800-GOT-JUNK?, Graze Craze, Slim Chickens)
+
+**Size floor: $50K+ a month on marketing.** Every client we've won spends at least that, so a company only counts as a fit if it plausibly can. Household names, public companies, chains and anything with 50+ employees pass. Under 50 employees, look for real scale (below).
+
+**Startups count as fits only with real scale.** That means raised $10M+ or Series A or later, 50+ employees, or an app or brand with obvious traction (a big user base, national retail). Pre-seed and founder-only startups, and small DTC shops, score 1, whatever the person's title. Check headcount and funding (ColdIQ company enrichment, LinkedIn, Crunchbase) before scoring a small company above 1; employee counts are sometimes wrong for big brands (e.g. a regional site showing 1 employee), so use judgment there.
+
+**Not a client fit (company side scores 1):**
+- Single-location local businesses: one restaurant, one clinic or therapy practice, a local realtor, plumber, landscaper, salon or car dealership
+- Agencies (marketing, media, PR, SEO, lead gen), including white-label or referral partners
+- Nonprofits, charities, universities and schools
+- Companies that can't spend $50K+ a month on marketing: pre-seed or founder-only startups, small DTC shops, hobby brands, personal-email founders with no footprint
+
+**Never above 1, at any company:**
+- Vendors pitching us (SEO and backlink sellers, lead-gen and list sellers, influencer platforms, TikTok Shop agencies, dev shops)
+- Creators, UGC creators and influencers applying to work with us
+- Solo consultants, fractional CMOs and freelancers
+- Job seekers and students
+
+### Who the buyer is
+
+Buyers: marketing, growth, brand, creative, content, social, influencer, partnerships, user acquisition, performance/paid media, e-commerce and communications leads, plus founders, CEOs, presidents, GMs and owners (at smaller companies the CEO is the buyer). **Procurement and strategic sourcing** at a fit company counts as one strong side (they often run the agency search), so it scores 3; at a big, household-name brand (L'Oréal, Ferrero, Snap, Unilever and the like) it scores **5**, because the brand alone makes the lead worth working. Finance, operations, product, engineering, HR, legal, sales and admin roles are the wrong persona.
+
+### The scale
+
+| Score | Meaning |
+|---|---|
+| 5 | Fit company + senior buyer (Director, Head, VP, CMO, founder/CEO), or procurement/sourcing at a household-name brand |
+| 4 | Fit company + mid-level buyer (Manager, Lead, Senior Specialist), or a senior buyer at a smaller fit company that still clears the size floor |
+| 3 | One side strong: fit company with title unknown, junior marketer (coordinator, specialist, associate) at a fit company, procurement/sourcing at a fit company that isn't a household name, or a strong buyer at a borderline company |
+| 2 | Fit company, wrong persona (finance, ops, product, engineering, HR, legal, sales, admin) |
+| 1 | Company not a fit (list above, including below the $50K/month floor), or the person is a vendor, creator, freelancer/consultant, job seeker or student |
+| 0 | Can't identify the person or the company |
+
+Write a short **Score reason** with every score (company type + role), and say when a match is unconfirmed. Ask the user when unsure whether a company type is a client fit; don't guess it down.
+
 ## Drafting replies and follow-ups
 
 The run itself never writes messages. When the user asks for drafts afterwards (e.g. "draft replies to everyone scoring 3+"):
@@ -190,6 +242,32 @@ The run itself never writes messages. When the user asks for drafts afterwards (
 3. Read the whole thread (from the lead's page or HeyReach) and the row (company, title, score, Status) before drafting, so each message fits where the conversation is.
 4. Don't draft a fresh message for anyone the user already messaged today. Mark it as held and, if useful, draft a later one that doesn't repeat today's.
 5. Drafts go in chat. Send only what the user approves, exactly as approved, and only when they say to send.
+6. **Who gets drafts.** Leads scoring 3+ who are connected or replied get the normal follow-up. Score-2 leads (right company, wrong persona) who are connected or replied get a lighter version of the same idea: ask who runs marketing or creators on their team instead of pitching them. Score 2 is LinkedIn only; never phone-enrich them.
+7. **Log what was sent.** After a send the user approved, update the row the same day: `Last message from` = User, `Last message date` = today, and add the sent message to the end of the page's "LinkedIn conversation" copy (same format as the rest, then bump the message count in the sync line). Status only changes from what the prospect writes, never from what the user sent.
+
+## Phone numbers for cold calls (on request only)
+
+Run this only when the user asks for phone numbers. It never runs as part of the normal tracker run, and never on a schedule.
+
+1. **Scope: leads scoring 3+ only.** Pull them from the "Score 3+" view of Webinar Leads. Score 2 and below are never looked up, even if asked to "expand the list"; say so and suggest LinkedIn for them instead.
+2. **Ask before spending credits.** Say how many people will be looked up, show the balance (`get_credit_balance`, free), and give the worst case: up to 35 credits per number found, nothing for a miss. Wait for an explicit yes with that count.
+3. **Look up.** `find_phone_bulk` with each lead's `linkedin_url` (name + company only when there's no URL), `max_credits` 35. Poll `get_bulk_job` until done; never resubmit. If the user changes their mind mid-job, `cancel_bulk_job` (finished rows stay charged).
+4. **Write to Notion.** Put each found number in the row's `Phone` property, as ColdIQ returned it. Don't reformat or guess digits. When the main number is clearly broken (too many digits, an area code that doesn't exist) and ColdIQ returned a second number, use the second one. If the LinkedIn URL on the row clearly belongs to someone else (the URL's name doesn't match the row's name), don't save the number; flag the row instead.
+5. **Report** how many were looked up, found and saved, credits spent, and the numbers to double-check (broken formats, switchboards or office lines rather than direct dials, a number from a different country than the lead).
+6. **Log it** in the Run log `Flags` (e.g. `Phones: 132 looked up, 101 saved, 1,098 credits`).
+
+## Funnel breakdown (on request)
+
+When the user asks how the leads are doing, report from Webinar Leads, with counts and percentages:
+
+- **Total leads**, and how many have `LinkedIn enriched successfully?` = Yes (% of total).
+- **By score**: 3+, 2, 0 to 1, and unscored (% of total).
+- **Actioned** = connected on LinkedIn and messaged at least once, in total and by score band (% of that band). Don't use `Campaigns`: every lead is put in a campaign on import, so it can't tell who has actually been reached.
+- **Phone**: how many have a `Phone` (% of 3+).
+- **Replied** by score band (% of that band's actioned leads).
+- **Interested** and **Call booked** from `Status` (% of replied).
+
+Use SQL when the Notion quota allows; otherwise page through the default view with only the needed properties. Say which definitions were used.
 
 ## Inputs
 
@@ -202,4 +280,4 @@ The run only reads LinkedIn and writes Notion, so it can be scheduled (e.g. once
 
 ## Planned for later
 
-Lead ranking, persona qualification, filling `Connection request sent?` / `Date connection request sent` from another connector (e.g. HeyReach), using `Registered` / `Invited` for non-webinar campaigns, and Pipedrive sync.
+Filling `Connection request sent?` / `Date connection request sent` from another connector (e.g. HeyReach), using `Registered` / `Invited` for non-webinar campaigns, and Pipedrive sync.
