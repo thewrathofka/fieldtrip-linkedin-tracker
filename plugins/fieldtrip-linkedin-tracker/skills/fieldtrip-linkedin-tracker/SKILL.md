@@ -181,6 +181,16 @@ Add a Run log row: `Run` = `{User} · {date time}`, `Run date` = now (with time)
 ### Step 7 — Report in chat
 Last run date, leads added, threads checked vs matched, new connections and replies (names and companies only, with the @mentions posted), how many lead pages had their conversation copied or refreshed, Status changes (name, pipeline tag added, and the agreed call time for Call booked), and anything flagged. Never paste message text.
 
+## Drafting replies and follow-ups
+
+The run itself never writes messages. When the user asks for drafts afterwards (e.g. "draft replies to everyone scoring 3+"):
+
+1. **Read the voice doc first.** For Kat, that's [references/kat-voice.md](references/kat-voice.md). For anyone else, ask for a few of their own sent messages and match those. Never reuse Kat's voice for someone else.
+2. **Never write "circling back" or "bumping this"** (or "in case you missed it", "just following up", "touching base", or any variant). A follow-up gives a new reason to write instead. The voice doc has the full banned list.
+3. Read the whole thread (from the lead's page or HeyReach) and the row (company, title, score, Status) before drafting, so each message fits where the conversation is.
+4. Don't draft a fresh message for anyone the user already messaged today. Mark it as held and, if useful, draft a later one that doesn't repeat today's.
+5. Drafts go in chat. Send only what the user approves, exactly as approved, and only when they say to send.
+
 ## Inputs
 
 - **No argument** → the full run above (Steps 1–7).
