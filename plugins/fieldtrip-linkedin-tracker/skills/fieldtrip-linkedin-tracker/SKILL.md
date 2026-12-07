@@ -126,6 +126,7 @@ The inbox is what this plugin tracks. **Every run re-checks every matched conver
 2. Match every thread's participant against **all** Webinar Leads rows: LinkedIn username (from `URL LinkedIn`) first, then exact full name. Name-only matches with more than one candidate → flag; don't open.
 3. **No match → skip it. Don't open or store anything** (Hard rule 2). Only count it.
 4. **Match → `get_conversation`** and read the whole thread for that lead.
+5. **Fill the gaps from HeyReach (every run).** The LinkedIn inbox only reaches back so far, so older threads with replies get missed (a lead can sit at "not connected" while they've been chatting for weeks). Also call HeyReach `get_conversations_v2` (read-only) with the `campaignIds` of every campaign named on the page's lead lists (look them up with `get_all_campaigns`; skip unrelated ones such as Inbounds), paging with `limit` 100 until all are read. Each item has the whole thread (`messages`, `sender` = `ME` or `CORRESPONDENT`) and its `id` is the LinkedIn thread id. Match its `correspondentProfile` to Webinar Leads rows the same way, and treat it like an inbox thread for Step 5. If the inbox and HeyReach both have the thread, use whichever has more messages. If HeyReach isn't connected for this person, skip this and say so in `Flags`.
 
 ### Step 5 — Update the matched rows (every run, every matched lead)
 How to read a thread: every connection request goes out **with a note**. When the person accepts, that note appears in the inbox as the first message in the thread, sent by the user. So:
@@ -162,12 +163,15 @@ How to read a thread: every connection request goes out **with a note**. When th
 - If `Users` is blank, set it to the person running this. If it's set to someone else, don't change it; flag it.
 - If the lead had no `URL LinkedIn` (matched by name), fill it from the conversation's participant profile.
 - If LinkedIn shows a newer title or company, update `Title` / `Company`.
-- **Status from the conversation (every run, every matched lead).** Read the whole thread and set the pipeline tag in `Status`, next to the attendance tag (Attended / No show), which stays: none → **Interested** → **Call booked**. A row holds at most one of these two: Call booked replaces Interested (e.g. `[Attended, Call booked]`).
-  - **Interested:** the prospect has said they want to talk, meet, or hear more (e.g. "happy to chat", "send me some slots", proposes times), but no specific time is agreed yet.
+- **Status from the conversation (every run, every matched lead — don't skip this).** The pipeline tag is how the team sees who's warm, so it has to move as soon as a conversation shows interest. Read the whole thread of every lead who has replied (not only threads with new messages) and set the pipeline tag in `Status`, next to the attendance and source tags (Attended / No show / Slides download), which stay: none → **Interested** → **Call booked**. A row holds at most one of these two: Call booked replaces Interested (e.g. `[Attended, Call booked]`).
+  - **Interested:** the prospect has said yes to something the user offered, but no specific call time is agreed yet. Either:
+    - **Almost booking a call:** they want to talk, meet, or hear more ("happy to chat", "that would be great", "send me some slots", "how does your next week look?", "let me know when works", proposes days or times).
+    - **Opted in to the community or events:** they said yes to joining the community or to event invites ("would love to join the community", "add me to your list for future events", "look forward to connecting with you and your community").
+  - **Not Interested (leave Status as it is):** polite thanks, "interesting", "great content" with no yes to anything, confusion ("which playbook?", "I never asked for this"), an empty or attachment-only reply, or someone whose interest is a job at Fieldtrip rather than working with us (flag job seekers instead).
   - **Call booked:** a specific day and time is agreed in the thread: one side proposes a slot and the other confirms it (e.g. the prospect offers times and the user replies "Tuesday 3pm works, sending an invite"). A calendar invite mentioned for a named slot counts. A vague "next week" does not.
   - Only ever move forward, never back. Never set **CW** or **CL**, and never change the pipeline tag on a row that already has one of them; those are set by hand.
   - If the thread shows a booked call was cancelled or the prospect has backed out, don't change Status; flag it.
-  - When unsure (polite thanks, "interesting", no sign they want to talk), leave Status as it is.
+  - When unsure, leave Status as it is and say why in `Flags`.
   - Add the change to that lead's @mention comment when there is one (e.g. "Status set to Call booked."), and list every Status change in the Run log `Flags` and the chat report.
 - Never change `Webinar name`, `Webinar date`, `Campaigns`, `LinkedIn enriched successfully?`, or the connection-request properties here.
 
